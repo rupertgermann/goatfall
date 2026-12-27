@@ -57,7 +57,19 @@ npm run build   # writes the whole game to dist/index.html
 
 `src/contract.ts` holds the shared types and `src/track.ts` the one surface that physics and rendering both use. Every other folder in `src` is one system of the game. `tools/shot.mjs` plays a scripted run, saves pictures of it, and measures the cost of a frame.
 
-Every push to `main` runs the tests, builds the game and publishes it with the [Pages workflow](.github/workflows/pages.yml). If a test or the build fails, the previous version stays online.
+### Local checks before pushing
+
+Use Node.js 24 and install the [pre-push hook](.githooks/pre-push) once per clone. If you already have a pre-push hook, combine the two before installing.
+
+```sh
+install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
+```
+
+For each branch you push, the hook installs the locked dependencies in a temporary copy of the commit, runs `npm test` and builds the game. A failure stops the push. Your working files and local build stay untouched.
+
+### GitHub Pages
+
+Pull requests skip GitHub Actions. Each push to `main` runs the tests, builds the game and publishes `dist/` in one [Pages job](.github/workflows/pages.yml). If a test or the build fails, the previous version stays online. To publish again, run **Deploy game to GitHub Pages** on `main` in Actions.
 
 ## Support
 
