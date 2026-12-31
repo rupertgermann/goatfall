@@ -1,6 +1,6 @@
 # Goatfall
 
-Ride a goat down an endless Alpine descent while an avalanche chases you. It runs in the browser, built with Three.js.
+Ride a goat down an endless Alpine descent while an avalanche chases you. It runs in the browser and uses Three.js.
 
 Goatfall is inspired by [Goat Kicker](https://lumhop.com/goatkicker) by [offsyntax](https://x.com/offsyntax/status/2135464555870290047). The feature list in the [initial prompt](docs/initial_prompt.md) comes from their post.
 
@@ -10,7 +10,7 @@ Goatfall is inspired by [Goat Kicker](https://lumhop.com/goatkicker) by [offsynt
 
 ## The ride
 
-The mountain never ends, and the avalanche never stops. If you only gallop straight ahead, it catches you after about a kilometre. Flips, wall rides and headbutts score style points.
+If you only gallop straight ahead, the avalanche catches you after about a kilometre. Flips, wall rides and headbutts score style points.
 
 <p>
   <img src="docs/screenshots/village.jpg" alt="The rider and goat gallop into a village as a headbutted cow flies ahead" width="49%">
@@ -21,7 +21,7 @@ The mountain never ends, and the avalanche never stops. If you only gallop strai
   <img src="docs/screenshots/avalanche.jpg" alt="Looking back at the goat and rider with a wall of snow close behind them" width="49%">
 </p>
 
-When it is over, you get your score and a postcard from the mountain.
+At the end of a run you get your score and usually a postcard with a picture from the ride.
 
 ![The end of a run: the goat's head, a boot, a hat and a hand stick out of the snow beside a postcard and a score of 12,901](docs/screenshots/end.jpg)
 
@@ -32,13 +32,14 @@ When it is over, you get your score and a postcard from the mountain.
 | A / D | Steer, or spin in the air |
 | W | Gallop, or frontflip in the air |
 | S | Brake, or backflip in the air |
-| Space | Hold and release to jump; mash after a crash to climb back on |
+| Space | Hold and release to jump. After a crash, press it repeatedly to climb back on. |
 | Shift | Headbutt |
 | B | Bleat |
 | C | Look back |
-| Esc / M | Pause / sound |
+| Esc | Pause |
+| M | Turn the sound on or off |
 
-The arrow keys work too. Steer up the gorge walls to ride them, jump the crevasses, and keep moving.
+The arrow keys do the same as W, A, S and D. Steer up the gorge walls to ride them, and jump over the crevasses.
 
 Goatfall is tested in Chrome on a desktop computer. Safari, Firefox and gamepads are untested.
 
@@ -55,7 +56,7 @@ npm test
 npm run build   # writes the whole game to dist/index.html
 ```
 
-`src/contract.ts` holds the shared types and `src/track.ts` the one surface that physics and rendering both use. Every other folder in `src` is one system of the game. `tools/shot.mjs` plays a scripted run, saves pictures of it, and measures the cost of a frame.
+`src/contract.ts` holds the shared types. `src/track.ts` defines the shape of the slope, which physics and rendering both use. Each folder in `src` is one part of the game, except `src/util`, which holds shared helpers. `tools/shot.mjs` plays a scripted run and saves pictures of it. With `--fps` it measures how long each frame takes.
 
 ### Local checks before pushing
 
@@ -65,11 +66,11 @@ Use Node.js 24 and install the [pre-push hook](.githooks/pre-push) once per clon
 install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
 ```
 
-For each branch you push, the hook installs the locked dependencies in a temporary copy of the commit, runs `npm test` and builds the game. A failure stops the push. Your working files and local build stay untouched.
+For each branch you push, the hook installs the locked dependencies in a temporary copy of the commit, runs `npm test` and builds the game. A failure stops the push. The hook does not touch your working files or your local build.
 
 ### GitHub Pages
 
-Pull requests skip GitHub Actions. Each push to `main` runs the tests, builds the game and publishes `dist/` in one [Pages job](.github/workflows/pages.yml). If a test or the build fails, the previous version stays online. To publish again, run **Deploy game to GitHub Pages** on `main` in Actions.
+Pull requests do not start GitHub Actions. Each push to `main` runs the tests, builds the game and publishes `dist/` in one [Pages job](.github/workflows/pages.yml). If a test or the build fails, the previous version stays online. To publish again, run **Deploy game to GitHub Pages** on `main` in Actions.
 
 ## Support
 
