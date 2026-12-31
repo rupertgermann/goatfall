@@ -4,7 +4,7 @@ Ride a goat down an endless Alpine descent while an avalanche chases you. It run
 
 Goatfall is inspired by [Goat Kicker](https://lumhop.com/goatkicker) by [offsyntax](https://x.com/offsyntax/status/2135464555870290047). The feature list in the [initial prompt](docs/initial_prompt.md) comes from their post.
 
-**[Play Goatfall in your browser](https://rupertgermann.github.io/goatfall/)**. There is nothing to install.
+**[Play Goatfall in your browser](https://rupertgermann.github.io/goatfall/)** or [on itch.io](https://rupger.itch.io/goatfall). There is nothing to install.
 
 [![The Goatfall title screen: a rider in a red jacket grips the horns of a furry goat on a snowy slope](docs/screenshots/title.jpg)](https://rupertgermann.github.io/goatfall/)
 
@@ -68,9 +68,9 @@ install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
 
 For each branch you push, the hook installs the locked dependencies in a temporary copy of the commit, runs `npm test` and builds the game. A failure stops the push. The hook does not touch your working files or your local build.
 
-### GitHub Pages
+### Publishing
 
-Pull requests do not start GitHub Actions. Each push to `main` runs the tests, builds the game and publishes `dist/` in one [Pages job](.github/workflows/pages.yml). If a test or the build fails, the previous version stays online. To publish again, run **Deploy game to GitHub Pages** on `main` in Actions.
+Pull requests do not start GitHub Actions. Each push to `main` runs the tests, builds the game and publishes `dist/` to GitHub Pages. The same [workflow](.github/workflows/pages.yml) then uploads the game to [itch.io](https://rupger.itch.io/goatfall) if it has changed. If a test or the build fails, both pages keep the previous version. To publish again, run **Deploy game to GitHub Pages** on `main` in Actions.
 
 ## Support
 
